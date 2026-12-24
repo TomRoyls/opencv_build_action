@@ -1,6 +1,6 @@
 # opencv_build_action
 
-GitHub Actions workflow that builds a custom, minimal **static OpenCV 5.0.0** for
+GitHub Actions workflow that builds a custom, minimal **static OpenCV 5.1.0** for
 Windows, macOS, iOS, Android, and Linux — no image/video codecs, no CUDA, no
 language bindings. C++ only.
 
@@ -38,8 +38,8 @@ vendored and enabled (`WITH_EIGEN=ON`).
 **Publish a release** — push a version tag, the tag name is the OpenCV version:
 
 ```bash
-git tag 5.0.1 && git push origin 5.0.1        # builds 5.0.1, publishes release
-git tag 5.0.1-r2 && git push origin 5.0.1-r2  # rebuild iteration of the same version
+git tag 5.1.0 && git push origin 5.1.0        # builds 5.1.0, publishes release
+git tag 5.1.0-r2 && git push origin 5.1.0-r2  # rebuild iteration of the same version
 ```
 
 **Test build without releasing** — Actions → *Build OpenCV* → *Run workflow*

@@ -5,11 +5,11 @@ on:
     inputs:
       opencv_ref:
         description: "OpenCV tag to build"
-        default: "5.0.0"
+        default: "5.1.0"
         type: string
   push:
     tags:
-      # tag '<opencv-version>[-rN]' (e.g. 5.0.0, 5.0.0-r2): builds that OpenCV version and publishes a release
+      # tag '<opencv-version>[-rN]' (e.g. 5.1.0, 5.1.0-r2): builds that OpenCV version and publishes a release
       - "5.*"
 
 permissions:
@@ -20,8 +20,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  OPENCV_REF: ${{ inputs.opencv_ref || github.ref_name || '5.0.0' }}
-  # 5.0.0 module names. geometry+stereo are auto-deps of imgproc/calib but listed explicitly; ml+xphoto+xfeatures2d come from opencv_contrib (aruco ships inside objdetect, AKAZE inside xfeatures2d)
+  OPENCV_REF: ${{ inputs.opencv_ref || github.ref_name || '5.1.0' }}
+  # 5.1.0 module names. geometry+stereo are auto-deps of imgproc/calib but listed explicitly; ml+xphoto+xfeatures2d come from opencv_contrib (aruco ships inside objdetect, AKAZE inside xfeatures2d)
   BUILD_MODULES: "core,imgproc,flann,geometry,features,calib,stereo,photo,stitching,video,objdetect,ml,xphoto,xfeatures2d"
   # -DWITH_ADE=OFF (windows/linux/android jobs): gapi is not in BUILD_MODULES, but contrib gapi's module
   # init still downloads ADE and exports an `ade` target whose libade.a is never installed -> the exported
