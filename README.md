@@ -27,7 +27,10 @@ objdetect ml xphoto xfeatures2d` (names follow OpenCV 5.x: `features2d` → `fea
 
 Excluded: `imgcodecs`, `videoio`, `highgui`, `dnn`, `ptcloud`, `ts`, all
 bindings (Java/Python/ObjC/JS), `world`. Also off: CUDA, OpenCL, IPP, ITT,
-Lapack, TBB, protobuf, and all bundled codec libraries. Eigen 3.4.0 is
+Lapack, TBB, protobuf, ADE (`WITH_ADE=OFF` — gapi is not built, but contrib
+gapi's module init otherwise still fetches ADE and exports an orphaned `ade`
+target whose `libade.a` is never installed, breaking `find_package(OpenCV)`),
+and all bundled codec libraries. Eigen 3.4.0 is
 vendored and enabled (`WITH_EIGEN=ON`).
 
 ## Usage

@@ -23,6 +23,9 @@ env:
   OPENCV_REF: ${{ inputs.opencv_ref || github.ref_name || '5.0.0' }}
   # 5.0.0 module names. geometry+stereo are auto-deps of imgproc/calib but listed explicitly; ml+xphoto+xfeatures2d come from opencv_contrib (aruco ships inside objdetect, AKAZE inside xfeatures2d)
   BUILD_MODULES: "core,imgproc,flann,geometry,features,calib,stereo,photo,stitching,video,objdetect,ml,xphoto,xfeatures2d"
+  # -DWITH_ADE=OFF (windows/linux/android jobs): gapi is not in BUILD_MODULES, but contrib gapi's module
+  # init still downloads ADE and exports an `ade` target whose libade.a is never installed -> the exported
+  # OpenCVModules.cmake references a missing file and every consumer's find_package(OpenCV) fails
 
 jobs:
   windows:
@@ -100,6 +103,7 @@ jobs:
             -DENABLE_CONFIG_VERIFICATION=ON \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/install \
+            -DWITH_ADE=OFF \
             -DWITH_PTHREADS_PF=OFF \
             -DWITH_OPENCL_D3D11_NV=OFF \
             -DBUILD_WITH_STATIC_CRT=$CRT_FLAG
@@ -263,6 +267,7 @@ jobs:
             -DWITH_OPENCLAMDBLAS=OFF \
             -DENABLE_CONFIG_VERIFICATION=ON \
             -DCMAKE_BUILD_TYPE=Release \
+            -DWITH_ADE=OFF \
             -DCMAKE_INSTALL_PREFIX=$GITHUB_WORKSPACE/install
 
       - name: Build
@@ -310,6 +315,7 @@ jobs:
             -DBUILD_ANDROID_PROJECTS=OFF \
             -DBUILD_ANDROID_EXAMPLES=OFF \
             -DBUILD_KOTLIN_EXTENSIONS=OFF \
+            -DWITH_ADE=OFF \
             -DINSTALL_CREATE_DISTRIB=ON \
             -DBUILD_SHARED_LIBS=OFF \
             -DBUILD_LIST=$BUILD_MODULES \
